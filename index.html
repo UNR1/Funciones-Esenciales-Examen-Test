@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario de Excel - Evalúa tu Conocimiento</title>
+    <style>
+        /* --- Estilos Generales (Consistentes con el Tutorial) --- */
+        :root {
+            --color-primario: #1D6F42; /* Verde Excel */
+            --color-secundario: #107C41;
+            --color-fondo: #F4F4F4;
+            --color-tarjeta: #FFFFFF;
+            --color-texto: #333333;
+            --color-texto-claro: #FFFFFF;
+            --color-sombra: rgba(0, 0, 0, 0.1);
+            --color-correcto-fondo: #dcfce7;
+            --color-correcto-borde: #4ade80;
+            --color-incorrecto-fondo: #fee2e2;
+            --color-incorrecto-borde: #f87171;
+            --color-pie-seccion: #ec701f; /* Color solicitado */
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--color-fondo);
+            color: var(--color-texto);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* --- Contenedor Principal del Cuestionario --- */
+        .quiz-container {
+            background-color: var(--color-tarjeta);
+            border-radius: 15px;
+            box-shadow: 0 10px 25px var(--color-sombra);
+            max-width: 700px;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        header {
+            background-color: var(--color-primario);
+            color: var(--color-texto-claro);
+            padding: 20px 25px;
+            text-align: center;
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 1.8em;
+        }
+
+        main {
+            padding: 25px;
+        }
+
+        /* --- Estructura de las Preguntas --- */
+        .question-block {
+            margin-bottom: 25px;
+            padding-bottom: 20px;
+            border-bottom: 1px dashed #ccc;
+        }
+        
+        .question-block:last-of-type {
+            border-bottom: none;
+        }
+
+        .question-text {
+            font-size: 1.2em;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        .options-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .options-list li {
+            margin-bottom: 10px;
+        }
+
+        .options-list label {
+            display: block;
+            background-color: var(--color-fondo);
+            padding: 15px;
+            border-radius: 8px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: border-color 0.3s, background-color 0.3s;
+        }
+        
+        .options-list label:hover {
+            border-color: var(--color-primario);
+        }
+        
+        .options-list input[type="radio"] {
+            display: none; /* Ocultamos el radio button original */
+        }
+        
+        .options-list input[type="radio"]:checked + label {
+            border-color: var(--color-secundario);
+            background-color: #e8f5e9; /* Un verde muy claro */
+        }
+
+        /* --- Estilos para los Resultados --- */
+        .options-list label.correct {
+            background-color: var(--color-correcto-fondo);
+            border-color: var(--color-correcto-borde);
+            font-weight: bold;
+        }
+        
+        .options-list label.incorrect {
+            background-color: var(--color-incorrecto-fondo);
+            border-color: var(--color-incorrecto-borde);
+        }
+
+        /* --- Botones y Resultados --- */
+        .submit-section {
+            text-align: center;
+            padding: 10px 25px 25px;
+        }
+        
+        .submit-button {
+            background-color: var(--color-secundario);
+            color: var(--color-texto-claro);
+            border: none;
+            padding: 15px 30px;
+            border-radius: 8px;
+            font-size: 1.1em;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s, transform 0.2s;
+        }
+        
+        .submit-button:hover {
+            background-color: var(--color-primario);
+            transform: translateY(-2px);
+        }
+
+        #results-container {
+            display: none; /* Oculto por defecto */
+            text-align: center;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 8px;
+            background-color: var(--color-fondo);
+        }
+
+        #score-text {
+            font-size: 1.5em;
+            font-weight: bold;
+            color: var(--color-primario);
+        }
+
+        #score-message {
+            font-size: 1.1em;
+            margin-top: 10px;
+        }
+        
+        /* --- Pie de Página --- */
+        .quiz-footer {
+            background-color: var(--color-fondo);
+            text-align: center;
+            padding: 15px 25px;
+            font-size: 0.9em;
+            font-weight: bold;
+            color: var(--color-pie-seccion);
+            border-top: 2px solid #e0e0e0;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="quiz-container">
+        <header>
+            <h1>¡Pon a Prueba tus Conocimientos de Excel!</h1>
+        </header>
+
+        <main>
+            <form id="excel-quiz">
+                <!-- Pregunta 1: SUMA -->
+                <div class="question-block">
+                    <p class="question-text">1. Si tienes los números 10, 5 y 2 en las celdas A1, A2 y A3, ¿qué fórmula usarías para obtener el total de 17?</p>
+                    <ul class="options-list">
+                        <li><input type="radio" name="q1" value="a" id="q1a"><label for="q1a">=JUNTAR(A1:A3)</label></li>
+                        <li><input type="radio" name="q1" value="b" id="q1b"><label for="q1b">=SUMA(A1:A3)</label></li>
+                        <li><input type="radio" name="q1" value="c" id="q1c"><label for="q1c">=TOTAL(A1:A3)</label></li>
+                    </ul>
+                </div>
+
+                <!-- Pregunta 2: PROMEDIO -->
+                <div class="question-block">
+                    <p class="question-text">2. Para calcular la nota media de un alumno con las notas 8, 10 y 9, ¿qué función es la correcta?</p>
+                    <ul class="options-list">
+                        <li><input type="radio" name="q2" value="a" id="q2a"><label for="q2a">=CENTRO(8,10,9)</label></li>
+                        <li><input type="radio" name="q2" value="b" id="q2b"><label for="q2b">=DIVIDIR(8,10,9)</label></li>
+                        <li><input type="radio" name="q2" value="c" id="q2c"><label for="q2c">=PROMEDIO(8,10,9)</label></li>
+                    </ul>
+                </div>
+
+                <!-- Pregunta 3: MAX -->
+                <div class="question-block">
+                    <p class="question-text">3. En una lista de alturas de jugadores: 180cm, 195cm, 175cm. ¿Qué función te diría que el más alto mide 195cm?</p>
+                    <ul class="options-list">
+                        <li><input type="radio" name="q3" value="a" id="q3a"><label for="q3a">=MAX(180,195,175)</label></li>
+                        <li><input type="radio" name="q3" value="b" id="q3b"><label for="q3b">=MIN(180,195,175)</label></li>
+                        <li><input type="radio" name="q3" value="c" id="q3c"><label for="q3c">=ALTO(180,195,175)</label></li>
+                    </ul>
+                </div>
+                
+                <!-- Pregunta 4: MIN -->
+                <div class="question-block">
+                    <p class="question-text">4. Para encontrar el precio más barato en una lista de productos: $25, $12, $30, ¿qué función usarías?</p>
+                    <ul class="options-list">
+                        <li><input type="radio" name="q4" value="a" id="q4a"><label for="q4a">=PEQUEÑO(25,12,30)</label></li>
+                        <li><input type="radio" name="q4" value="b" id="q4b"><label for="q4b">=MAX(25,12,30)</label></li>
+                        <li><input type="radio" name="q4" value="c" id="q4c"><label for="q4c">=MIN(25,12,30)</label></li>
+                    </ul>
+                </div>
+
+                <!-- Pregunta 5: CONTAR -->
+                <div class="question-block">
+                    <p class="question-text">5. Tienes una lista con: 50, "Coche", 80, (una celda vacía). Si usas =CONTAR(), ¿qué resultado obtendrás?</p>
+                    <ul class="options-list">
+                        <li><input type="radio" name="q5" value="a" id="q5a"><label for="q5a">4 (cuenta todo)</label></li>
+                        <li><input type="radio" name="q5" value="b" id="q5b"><label for="q5b">3 (ignora la vacía)</label></li>
+                        <li><input type="radio" name="q5" value="c" id="q5c"><label for="q5c">2 (solo cuenta números)</label></li>
+                    </ul>
+                </div>
+
+                <!-- Pregunta 6: MODA -->
+                <div class="question-block">
+                    <p class="question-text">6. Si tienes los números 7, 8, 9, 8, la función =MODA.UNO() te devolverá el número 8. ¿Por qué?</p>
+                    <ul class="options-list">
+                        <li><input type="radio" name="q6" value="a" id="q6a"><label for="q6a">Porque es el que más se repite.</label></li>
+                        <li><input type="radio" name="q6" value="b" id="q6b"><label for="q6b">Porque es el número más alto.</label></li>
+                        <li><input type="radio" name="q6" value="c" id="q6c"><label for="q6c">Porque es el promedio de la lista.</label></li>
+                    </ul>
+                </div>
+
+                <div class="submit-section">
+                    <button type="submit" class="submit-button">Revisar mis Respuestas</button>
+                    <div id="results-container">
+                        <p id="score-text"></p>
+                        <p id="score-message"></p>
+                    </div>
+                </div>
+            </form>
+        </main>
+        
+        <footer class="quiz-footer">
+            UNR1 / raul@raulmontoya.com
+        </footer>
+    </div>
+
+    <script>
+        document.getElementById('excel-quiz').addEventListener('submit', function(event) {
+            event.preventDefault(); // Evita que la página se recargue
+
+            const correctAnswers = {
+                q1: 'b',
+                q2: 'c',
+                q3: 'a',
+                q4: 'c',
+                q5: 'c',
+                q6: 'a'
+            };
+
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+            
+            // Recorrer cada pregunta para evaluarla
+            for (const question in correctAnswers) {
+                const options = document.getElementsByName(question);
+                const correctAnswer = correctAnswers[question];
+                let userAnswer = null;
+
+                // Encontrar la respuesta del usuario y deshabilitar las opciones
+                options.forEach(option => {
+                    if (option.checked) {
+                        userAnswer = option.value;
+                    }
+                    option.disabled = true; // Deshabilitar para no cambiar respuesta
+                });
+                
+                // Obtener las etiquetas para dar feedback visual
+                const labels = document.querySelectorAll(`label[for^="${question}"]`);
+                
+                labels.forEach(label => {
+                    const inputId = label.getAttribute('for');
+                    const radioInput = document.getElementById(inputId);
+
+                    // Marcar la respuesta correcta en verde
+                    if(radioInput.value === correctAnswer) {
+                        label.classList.add('correct');
+                    }
+                    
+                    // Si el usuario eligió y su respuesta es incorrecta, marcarla en rojo
+                    if (userAnswer && userAnswer === radioInput.value && userAnswer !== correctAnswer) {
+                        label.classList.add('incorrect');
+                    }
+                });
+
+                if (userAnswer === correctAnswer) {
+                    score++;
+                }
+            }
+
+            // Mostrar los resultados
+            const resultsContainer = document.getElementById('results-container');
+            const scoreText = document.getElementById('score-text');
+            const scoreMessage = document.getElementById('score-message');
+
+            scoreText.textContent = `¡Tu puntuación: ${score} de ${totalQuestions} correctas!`;
+
+            if (score === totalQuestions) {
+                scoreMessage.textContent = "¡Excelente trabajo! Eres un verdadero maestro de las funciones básicas de Excel.";
+            } else if (score >= totalQuestions / 2) {
+                scoreMessage.textContent = "¡Muy bien! Tienes una buena base. ¡Sigue practicando para perfeccionar tus habilidades!";
+            } else {
+                scoreMessage.textContent = "¡No te preocupes! Este es el primer paso. Repasa el tutorial y vuelve a intentarlo.";
+            }
+
+            resultsContainer.style.display = 'block';
+            event.target.querySelector('.submit-button').style.display = 'none'; // Ocultar el botón de revisar
+        });
+    </script>
+</body>
+</html>```
